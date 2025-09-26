@@ -1,0 +1,8 @@
+com/qafox/ecommerce/tests/utils/TestDataProvider.class
+com/qafox/ecommerce/tests/BaseTest.class
+com/qafox/ecommerce/tests/pages/LoginPage.class
+com/qafox/ecommerce/tests/utils/ScreenshotUtil.class
+com/qafox/ecommerce/tests/pages/HomePage.class
+com/qafox/ecommerce/tests/pages/RegisterPage.class
+com/qafox/ecommerce/tests/utils/TestReportUtil.class
+com/qafox/ecommerce/tests/pages/TestIntegrationPage.class

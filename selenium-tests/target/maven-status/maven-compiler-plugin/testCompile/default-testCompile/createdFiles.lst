@@ -1,0 +1,5 @@
+com/qafox/ecommerce/tests/LoginPageTests.class
+com/qafox/ecommerce/tests/TestRunner.class
+com/qafox/ecommerce/tests/RegisterPageTests.class
+com/qafox/ecommerce/tests/IntegrationTests.class
+com/qafox/ecommerce/tests/HomePageTests.class

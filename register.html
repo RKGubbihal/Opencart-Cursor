@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Account - Qafox.com</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="currency-selector">
+                    <span>Currency</span>
+                    <select id="currency">
+                        <option value="usd">$ US Dollar</option>
+                        <option value="eur">€ Euro</option>
+                        <option value="gbp">£ Pound Sterling</option>
+                    </select>
+                </div>
+                <div class="contact-info">
+                    <span>123456789</span>
+                </div>
+                <div class="account-links">
+                    <a href="#" class="account-link">My Account</a>
+                    <a href="register.html" class="account-link active">Register</a>
+                    <a href="login.html" class="account-link">Login</a>
+                    <a href="#" class="account-link">Wish List (0)</a>
+                    <a href="#" class="account-link">Shopping Cart</a>
+                    <a href="#" class="account-link">Checkout</a>
+                </div>
+            </div>
+
+            <!-- Main Header -->
+            <div class="main-header">
+                <div class="logo">
+                    <a href="index.html"><h1>Qafox.com</h1></a>
+                </div>
+                <div class="cart-info">
+                    <span class="cart-items">0 item(s) - $0.00</span>
+                    <p class="cart-empty">Your shopping cart is empty!</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <div class="breadcrumb">
+                    <a href="index.html">Home</a>
+                    <span class="separator">></span>
+                    <a href="#" class="active">Account</a>
+                    <span class="separator">></span>
+                    <span>Register</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="register-page">
+                <div class="page-header">
+                    <h1>Register Account</h1>
+                    <p class="login-prompt">If you already have an account with us, please login at the <a href="login.html">login page</a>.</p>
+                </div>
+
+                <div class="register-form-container">
+                    <form id="registerForm" class="register-form">
+                        <!-- Personal Details Section -->
+                        <div class="form-section">
+                            <h2>Your Personal Details</h2>
+                            
+                            <div class="form-group">
+                                <label for="customerGroup">Customer Group</label>
+                                <select id="customerGroup" name="customerGroup" required>
+                                    <option value="default">Default</option>
+                                    <option value="premium">Premium</option>
+                                    <option value="wholesale">Wholesale</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="firstName">First Name *</label>
+                                    <input type="text" id="firstName" name="firstName" required>
+                                    <span class="error-message" id="firstNameError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lastName">Last Name *</label>
+                                    <input type="text" id="lastName" name="lastName" required>
+                                    <span class="error-message" id="lastNameError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">E-Mail *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message" id="emailError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="telephone">Telephone *</label>
+                                <input type="tel" id="telephone" name="telephone" required>
+                                <span class="error-message" id="telephoneError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Password Section -->
+                        <div class="form-section">
+                            <h2>Your Password</h2>
+                            
+                            <div class="form-group">
+                                <label for="password">Password *</label>
+                                <input type="password" id="password" name="password" required>
+                                <span class="error-message" id="passwordError"></span>
+                                <div class="password-strength" id="passwordStrength"></div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="passwordConfirm">Password Confirm *</label>
+                                <input type="password" id="passwordConfirm" name="passwordConfirm" required>
+                                <span class="error-message" id="passwordConfirmError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Newsletter Section -->
+                        <div class="form-section">
+                            <h2>Newsletter</h2>
+                            
+                            <div class="form-group">
+                                <label for="newsletter">Subscribe</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="newsletter" value="yes" checked>
+                                        <span class="radio-text">Yes</span>
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="newsletter" value="no">
+                                        <span class="radio-text">No</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Privacy Policy -->
+                        <div class="form-section">
+                            <div class="form-group checkbox-group">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" id="privacyPolicy" name="privacyPolicy" required>
+                                    <span class="checkbox-text">I have read and agree to the <a href="#" class="privacy-link">Privacy Policy</a></span>
+                                </label>
+                                <span class="error-message" id="privacyPolicyError"></span>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="form-actions">
+                            <button type="submit" class="btn-register">Register</button>
+                            <button type="button" class="btn-back" onclick="window.location.href='index.html'">Back</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Account Links -->
+                <div class="account-links-section">
+                    <div class="account-links-grid">
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-sign-in-alt"></i>
+                            <span>Login</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-key"></i>
+                            <span>Forgotten Password</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-user"></i>
+                            <span>My Account</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-address-book"></i>
+                            <span>Address Book</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-heart"></i>
+                            <span>Wish List</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-history"></i>
+                            <span>Order History</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-download"></i>
+                            <span>Downloads</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span>Recurring payments</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-gift"></i>
+                            <span>Reward Points</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-undo"></i>
+                            <span>Returns</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-exchange-alt"></i>
+                            <span>Transactions</span>
+                        </a>
+                        <a href="#" class="account-link-item">
+                            <i class="fas fa-newspaper"></i>
+                            <span>Newsletter</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Delivery Information</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Site Map</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Extras</h4>
+                    <ul>
+                        <li><a href="#">Brands</a></li>
+                        <li><a href="#">Gift Certificates</a></li>
+                        <li><a href="#">Affiliate</a></li>
+                        <li><a href="#">Specials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>My Account</h4>
+                    <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Order History</a></li>
+                        <li><a href="#">Wish List</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Powered By OpenCart</p>
+                <p>Qafox.com © 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="api-client.js"></script>
+    <script src="script.js"></script>
+    <script src="register.js"></script>
+</body>
+</html>

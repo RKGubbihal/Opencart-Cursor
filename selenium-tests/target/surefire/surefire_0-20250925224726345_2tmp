@@ -1,0 +1,7 @@
+#surefire_0
+#Thu Sep 25 22:47:26 PDT 2025
+basedir=/Users/radhakrishnareddygubbihal/Documents/opencart cursor/selenium-tests
+browser=chrome
+headless=true
+localRepository=/Users/radhakrishnareddygubbihal/.m2/repository
+test=HomePageTests

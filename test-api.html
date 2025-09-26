@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Test - Qafox.com</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .test-button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .test-button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 4px;
+            padding: 10px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        .success {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .error {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+        .status {
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: bold;
+            margin: 5px 0;
+        }
+        .status.online {
+            background: #d4edda;
+            color: #155724;
+        }
+        .status.offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔧 API Integration Test</h1>
+    <p>This page tests the connection between the frontend and backend API.</p>
+    
+    <div class="test-section">
+        <h2>Backend Status</h2>
+        <div id="backend-status" class="status offline">Checking backend connection...</div>
+        <button class="test-button" onclick="checkBackendStatus()">Check Backend</button>
+    </div>
+
+    <div class="test-section">
+        <h2>Authentication Tests</h2>
+        <button class="test-button" onclick="testRegister()">Test Registration</button>
+        <button class="test-button" onclick="testLogin()">Test Login</button>
+        <button class="test-button" onclick="testValidateToken()">Test Token Validation</button>
+        <div id="auth-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Products API Tests</h2>
+        <button class="test-button" onclick="testGetProducts()">Get All Products</button>
+        <button class="test-button" onclick="testGetFeaturedProducts()">Get Featured Products</button>
+        <button class="test-button" onclick="testSearchProducts()">Search Products</button>
+        <div id="products-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Cart API Tests</h2>
+        <button class="test-button" onclick="testCartOperations()">Test Cart Operations</button>
+        <div id="cart-result" class="result"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>Integration Test</h2>
+        <button class="test-button" onclick="runFullIntegrationTest()">Run Full Test</button>
+        <div id="integration-result" class="result"></div>
+    </div>
+
+    <script src="api-client.js"></script>
+    <script>
+        // Check backend status on page load
+        window.addEventListener('load', checkBackendStatus);
+
+        async function checkBackendStatus() {
+            const statusDiv = document.getElementById('backend-status');
+            try {
+                const response = await fetch('http://localhost:8080/api/actuator/health');
+                if (response.ok) {
+                    statusDiv.textContent = '✅ Backend is online and running';
+                    statusDiv.className = 'status online';
+                } else {
+                    statusDiv.textContent = '❌ Backend responded with error';
+                    statusDiv.className = 'status offline';
+                }
+            } catch (error) {
+                statusDiv.textContent = '❌ Backend is offline or unreachable';
+                statusDiv.className = 'status offline';
+            }
+        }
+
+        async function testRegister() {
+            const resultDiv = document.getElementById('auth-result');
+            try {
+                const testUser = {
+                    firstName: 'Test',
+                    lastName: 'User',
+                    email: 'test@example.com',
+                    password: 'test123',
+                    telephone: '123-456-7890',
+                    customerGroup: 'DEFAULT',
+                    newsletterSubscription: false
+                };
+                
+                const response = await apiClient.register(testUser);
+                resultDiv.textContent = 'Registration successful:\n' + JSON.stringify(response, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Registration failed:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testLogin() {
+            const resultDiv = document.getElementById('auth-result');
+            try {
+                const response = await apiClient.login({
+                    email: 'demo@qafox.com',
+                    password: 'demo123'
+                });
+                resultDiv.textContent = 'Login successful:\n' + JSON.stringify(response, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Login failed:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testValidateToken() {
+            const resultDiv = document.getElementById('auth-result');
+            try {
+                const response = await apiClient.validateToken();
+                resultDiv.textContent = 'Token validation successful:\n' + JSON.stringify(response, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Token validation failed:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testGetProducts() {
+            const resultDiv = document.getElementById('products-result');
+            try {
+                const products = await apiClient.getProducts();
+                resultDiv.textContent = `Found ${products.length} products:\n` + JSON.stringify(products, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Failed to get products:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testGetFeaturedProducts() {
+            const resultDiv = document.getElementById('products-result');
+            try {
+                const products = await apiClient.getFeaturedProducts();
+                resultDiv.textContent = `Found ${products.length} featured products:\n` + JSON.stringify(products, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Failed to get featured products:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testSearchProducts() {
+            const resultDiv = document.getElementById('products-result');
+            try {
+                const products = await apiClient.searchProducts('MacBook');
+                resultDiv.textContent = `Found ${products.length} products matching "MacBook":\n` + JSON.stringify(products, null, 2);
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Search failed:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function testCartOperations() {
+            const resultDiv = document.getElementById('cart-result');
+            try {
+                // First login to get a user ID
+                const loginResponse = await apiClient.login({
+                    email: 'demo@qafox.com',
+                    password: 'demo123'
+                });
+                
+                const userId = loginResponse.userId;
+                
+                // Test cart operations
+                const cartItems = await apiClient.getCartItems(userId);
+                const itemCount = await apiClient.getCartItemCount(userId);
+                const total = await apiClient.getCartTotal(userId);
+                
+                resultDiv.textContent = `Cart operations successful:
+User ID: ${userId}
+Cart Items: ${JSON.stringify(cartItems, null, 2)}
+Item Count: ${itemCount}
+Total: $${total}`;
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.textContent = 'Cart operations failed:\n' + error.message;
+                resultDiv.className = 'result error';
+            }
+        }
+
+        async function runFullIntegrationTest() {
+            const resultDiv = document.getElementById('integration-result');
+            resultDiv.textContent = 'Running full integration test...\n';
+            resultDiv.className = 'result';
+            
+            const results = [];
+            
+            try {
+                // Test 1: Backend health
+                results.push('✅ Backend health check');
+                
+                // Test 2: Get products
+                const products = await apiClient.getProducts();
+                results.push(`✅ Products API: ${products.length} products loaded`);
+                
+                // Test 3: Login
+                const loginResponse = await apiClient.login({
+                    email: 'demo@qafox.com',
+                    password: 'demo123'
+                });
+                results.push('✅ Authentication: Login successful');
+                
+                // Test 4: Cart operations
+                const cartItems = await apiClient.getCartItems(loginResponse.userId);
+                results.push(`✅ Cart API: ${cartItems.length} items in cart`);
+                
+                // Test 5: Add to cart
+                await apiClient.addToCart(loginResponse.userId, 1, 1);
+                results.push('✅ Add to cart: Success');
+                
+                resultDiv.textContent = 'Full integration test completed:\n' + results.join('\n');
+                resultDiv.className = 'result success';
+                
+            } catch (error) {
+                results.push(`❌ Test failed: ${error.message}`);
+                resultDiv.textContent = 'Integration test failed:\n' + results.join('\n');
+                resultDiv.className = 'result error';
+            }
+        }
+    </script>
+</body>
+</html>

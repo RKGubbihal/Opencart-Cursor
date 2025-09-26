@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qafox.com - Electronics Store</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <div class="currency-selector">
+                    <span>Currency</span>
+                    <select id="currency">
+                        <option value="usd">$ US Dollar</option>
+                        <option value="eur">€ Euro</option>
+                        <option value="gbp">£ Pound Sterling</option>
+                    </select>
+                </div>
+                <div class="contact-info">
+                    <span>123456789</span>
+                </div>
+                <div class="account-links">
+                    <a href="#" class="account-link">My Account</a>
+                    <a href="register.html" class="account-link">Register</a>
+                    <a href="login.html" class="account-link">Login</a>
+                    <a href="#" class="account-link">Wish List (0)</a>
+                    <a href="#" class="account-link">Shopping Cart</a>
+                    <a href="#" class="account-link">Checkout</a>
+                </div>
+            </div>
+
+            <!-- Main Header -->
+            <div class="main-header">
+                <div class="logo">
+                    <a href="index.html"><h1>Qafox.com</h1></a>
+                </div>
+                <div class="cart-info">
+                    <span class="cart-items">0 item(s) - $0.00</span>
+                    <p class="cart-empty">Your shopping cart is empty!</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navigation">
+        <div class="container">
+            <div class="nav-content">
+                <div class="categories">
+                    <h3>Categories</h3>
+                    <ul class="category-list">
+                        <li class="category-item">
+                            <a href="#" class="category-link">Desktops</a>
+                            <ul class="subcategory">
+                                <li><a href="#">PC (0)</a></li>
+                                <li><a href="#">Mac (1)</a></li>
+                                <li><a href="#" class="show-all">Show AllDesktops</a></li>
+                            </ul>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">Laptops & Notebooks</a>
+                            <ul class="subcategory">
+                                <li><a href="#">Macs (0)</a></li>
+                                <li><a href="#">Windows (0)</a></li>
+                                <li><a href="#" class="show-all">Show AllLaptops & Notebooks</a></li>
+                            </ul>
+                        </li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">Components</a>
+                            <ul class="subcategory">
+                                <li><a href="#">Mice and Trackballs (0)</a></li>
+                                <li><a href="#">Monitors (2)</a></li>
+                                <li><a href="#">Printers (0)</a></li>
+                                <li><a href="#">Scanners (0)</a></li>
+                                <li><a href="#">Web Cameras (0)</a></li>
+                                <li><a href="#" class="show-all">Show AllComponents</a></li>
+                            </ul>
+                        </li>
+                        <li class="category-item"><a href="#" class="category-link">Tablets</a></li>
+                        <li class="category-item"><a href="#" class="category-link">Software</a></li>
+                        <li class="category-item"><a href="#" class="category-link">Phones & PDAs</a></li>
+                        <li class="category-item"><a href="#" class="category-link">Cameras</a></li>
+                        <li class="category-item">
+                            <a href="#" class="category-link">MP3 Players</a>
+                            <ul class="subcategory">
+                                <li><a href="#">test 11 (0)</a></li>
+                                <li><a href="#">test 12 (0)</a></li>
+                                <li><a href="#">test 15 (0)</a></li>
+                                <li><a href="#">test 16 (0)</a></li>
+                                <li><a href="#">test 17 (0)</a></li>
+                                <li><a href="#">test 18 (0)</a></li>
+                                <li><a href="#">test 19 (0)</a></li>
+                                <li><a href="#">test 20 (0)</a></li>
+                                <li><a href="#">test 21 (0)</a></li>
+                                <li><a href="#">test 22 (0)</a></li>
+                                <li><a href="#">test 23 (0)</a></li>
+                                <li><a href="#">test 24 (0)</a></li>
+                                <li><a href="#">test 4 (0)</a></li>
+                                <li><a href="#">test 5 (0)</a></li>
+                                <li><a href="#">test 6 (0)</a></li>
+                                <li><a href="#">test 7 (0)</a></li>
+                                <li><a href="#">test 8 (0)</a></li>
+                                <li><a href="#">test 9 (0)</a></li>
+                                <li><a href="#" class="show-all">Show AllMP3 Players</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="content-wrapper">
+                <!-- Featured Products -->
+                <section class="featured-products">
+                    <h2>Featured</h2>
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://via.placeholder.com/300x200/007bff/ffffff?text=MacBook" alt="MacBook">
+                            </div>
+                            <div class="product-info">
+                                <h3>MacBook</h3>
+                                <p class="product-description">Intel Core 2 Duo processor Powered by an Intel Core 2 Duo processor at speeds up to 2.1..</p>
+                                <div class="product-price">
+                                    <span class="price">$602.00</span>
+                                    <span class="ex-tax">Ex Tax:$500.00</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://via.placeholder.com/300x200/28a745/ffffff?text=iPhone" alt="iPhone">
+                            </div>
+                            <div class="product-info">
+                                <h3>iPhone</h3>
+                                <p class="product-description">iPhone is a revolutionary new mobile phone that allows you to make a call by simply tapping a nam..</p>
+                                <div class="product-price">
+                                    <span class="price">$123.20</span>
+                                    <span class="ex-tax">Ex Tax:$101.00</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://via.placeholder.com/300x200/dc3545/ffffff?text=Apple+Cinema+30" alt="Apple Cinema 30">
+                            </div>
+                            <div class="product-info">
+                                <h3>Apple Cinema 30"</h3>
+                                <p class="product-description">The 30-inch Apple Cinema HD Display delivers an amazing 2560 x 1600 pixel resolution. Designed sp..</p>
+                                <div class="product-price">
+                                    <span class="price-old">$122.00</span>
+                                    <span class="price">$110.00</span>
+                                    <span class="ex-tax">Ex Tax:$90.00</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image">
+                                <img src="https://via.placeholder.com/300x200/ffc107/000000?text=Canon+EOS+5D" alt="Canon EOS 5D">
+                            </div>
+                            <div class="product-info">
+                                <h3>Canon EOS 5D</h3>
+                                <p class="product-description">Canon's press material for the EOS 5D states that it 'defines (a) new D-SLR category', while we'r..</p>
+                                <div class="product-price">
+                                    <span class="price-old">$122.00</span>
+                                    <span class="price">$98.00</span>
+                                    <span class="ex-tax">Ex Tax:$80.00</span>
+                                </div>
+                                <button class="add-to-cart">Add to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Brand Logos -->
+                <section class="brands">
+                    <div class="brand-logos">
+                        <img src="https://via.placeholder.com/120x60/000000/ffffff?text=NFL" alt="NFL">
+                        <img src="https://via.placeholder.com/120x60/ff0000/ffffff?text=RedBull" alt="RedBull">
+                        <img src="https://via.placeholder.com/120x60/000000/ffffff?text=Sony" alt="Sony">
+                        <img src="https://via.placeholder.com/120x60/ff0000/ffffff?text=Coca+Cola" alt="Coca Cola">
+                        <img src="https://via.placeholder.com/120x60/ffc107/000000?text=Burger+King" alt="Burger King">
+                        <img src="https://via.placeholder.com/120x60/000000/ffffff?text=Canon" alt="Canon">
+                        <img src="https://via.placeholder.com/120x60/000000/ffffff?text=Harley+Davidson" alt="Harley Davidson">
+                        <img src="https://via.placeholder.com/120x60/007bff/ffffff?text=Dell" alt="Dell">
+                        <img src="https://via.placeholder.com/120x60/000000/ffffff?text=Disney" alt="Disney">
+                        <img src="https://via.placeholder.com/120x60/28a745/ffffff?text=Starbucks" alt="Starbucks">
+                        <img src="https://via.placeholder.com/120x60/ff0000/ffffff?text=Nintendo" alt="Nintendo">
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Delivery Information</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Customer Service</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Returns</a></li>
+                        <li><a href="#">Site Map</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Extras</h4>
+                    <ul>
+                        <li><a href="#">Brands</a></li>
+                        <li><a href="#">Gift Certificates</a></li>
+                        <li><a href="#">Affiliate</a></li>
+                        <li><a href="#">Specials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>My Account</h4>
+                    <ul>
+                        <li><a href="#">My Account</a></li>
+                        <li><a href="#">Order History</a></li>
+                        <li><a href="#">Wish List</a></li>
+                        <li><a href="#">Newsletter</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>Powered By OpenCart</p>
+                <p>Qafox.com © 2025</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="api-client.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

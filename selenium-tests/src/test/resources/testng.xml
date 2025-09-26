@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="E-commerce Selenium Test Suite" verbose="1">
+    
+    <!-- Home Page Tests -->
+    <test name="Home Page Tests" preserve-order="true">
+        <classes>
+            <class name="com.qafox.ecommerce.tests.HomePageTests">
+                <methods>
+                    <include name="testHomePageLoads"/>
+                    <include name="testHeaderElements"/>
+                    <include name="testAccountLinks"/>
+                    <include name="testSearchFunctionality"/>
+                    <include name="testProductGridDisplay"/>
+                    <include name="testFeaturedProductsSection"/>
+                    <include name="testCategoriesSection"/>
+                    <include name="testAddToCart"/>
+                    <include name="testWishlistFunctionality"/>
+                    <include name="testCompareFunctionality"/>
+                    <include name="testFooterElements"/>
+                    <include name="testNewsletterSubscription"/>
+                    <include name="testNavigationToRegisterPage"/>
+                    <include name="testNavigationToLoginPage"/>
+                    <include name="testCurrencySelector"/>
+                    <include name="testResponsiveDesign"/>
+                    <include name="testProductInformation"/>
+                    <include name="testCartDisplay"/>
+                    <include name="testSocialMediaLinks"/>
+                    <include name="testBreadcrumbNavigation"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Register Page Tests -->
+    <test name="Register Page Tests" preserve-order="true">
+        <classes>
+            <class name="com.qafox.ecommerce.tests.RegisterPageTests">
+                <methods>
+                    <include name="testRegisterPageLoads"/>
+                    <include name="testFormSectionsDisplayed"/>
+                    <include name="testPersonalDetailsFields"/>
+                    <include name="testCompanyDetailsFields"/>
+                    <include name="testAddressFields"/>
+                    <include name="testLoginDetailsFields"/>
+                    <include name="testNewsletterSubscription"/>
+                    <include name="testPrivacyPolicyCheckbox"/>
+                    <include name="testCustomerGroupSelection"/>
+                    <include name="testCompleteRegistrationForm"/>
+                    <include name="testFormValidationEmptyFields"/>
+                    <include name="testPasswordMismatchValidation"/>
+                    <include name="testInvalidEmailFormat"/>
+                    <include name="testPrivacyPolicyLink"/>
+                    <include name="testNavigationToLoginPage"/>
+                    <include name="testBackButton"/>
+                    <include name="testFormFieldClearing"/>
+                    <include name="testRequiredFieldIndicators"/>
+                    <include name="testPageTitleAndBreadcrumb"/>
+                    <include name="testFormSectionTitles"/>
+                    <include name="testFormButtonsVisibility"/>
+                    <include name="testDuplicateEmailRegistration"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Login Page Tests -->
+    <test name="Login Page Tests" preserve-order="true">
+        <classes>
+            <class name="com.qafox.ecommerce.tests.LoginPageTests">
+                <methods>
+                    <include name="testLoginPageLoads"/>
+                    <include name="testLoginFormElements"/>
+                    <include name="testSuccessfulLogin"/>
+                    <include name="testLoginWithRememberMe"/>
+                    <include name="testLoginWithInvalidCredentials"/>
+                    <include name="testLoginWithEmptyEmail"/>
+                    <include name="testLoginWithEmptyPassword"/>
+                    <include name="testLoginWithInvalidEmailFormat"/>
+                    <include name="testPasswordVisibilityToggle"/>
+                    <include name="testRememberMeCheckbox"/>
+                    <include name="testDemoAccountLogin"/>
+                    <include name="testAdminAccountLogin"/>
+                    <include name="testForgottenPasswordLink"/>
+                    <include name="testNavigationToRegisterPage"/>
+                    <include name="testGuestCheckout"/>
+                    <include name="testFormFieldClearing"/>
+                    <include name="testFormValidation"/>
+                    <include name="testPageSectionsContent"/>
+                    <include name="testNewCustomerSectionContent"/>
+                    <include name="testGuestCheckoutSectionContent"/>
+                    <include name="testBreadcrumbNavigation"/>
+                    <include name="testPageTitle"/>
+                    <include name="testContinueButton"/>
+                    <include name="testBackButton"/>
+                    <include name="testSocialLoginButtons"/>
+                    <include name="testDemoAccountInformation"/>
+                    <include name="testMultipleLoginAttempts"/>
+                    <include name="testLoginWithSpecialCharacters"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Integration Tests -->
+    <test name="Integration Tests" preserve-order="true">
+        <classes>
+            <class name="com.qafox.ecommerce.tests.IntegrationTests">
+                <methods>
+                    <include name="testCompleteIntegrationSuite"/>
+                    <include name="testBackendConnectivity"/>
+                    <include name="testAuthenticationEndpoints"/>
+                    <include name="testProductApiEndpoints"/>
+                    <include name="testCartApiEndpoints"/>
+                    <include name="testIndividualBackendConnectivity"/>
+                    <include name="testIndividualRegistration"/>
+                    <include name="testIndividualLogin"/>
+                    <include name="testIndividualProducts"/>
+                    <include name="testIndividualCart"/>
+                    <include name="testRunAllTestsButton"/>
+                    <include name="testIntegrationPageElements"/>
+                    <include name="testIntegrationPageButtons"/>
+                    <include name="testIntegrationPageTitles"/>
+                    <include name="testEndToEndUserFlow"/>
+                    <include name="testApiIntegrationWithFrontend"/>
+                    <include name="testErrorHandlingInIntegration"/>
+                    <include name="testMultipleTestExecutions"/>
+                    <include name="testTestOutputDisplay"/>
+                    <include name="testResultStatusTracking"/>
+                    <include name="testOverallTestStatus"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Smoke Tests (Quick validation) -->
+    <test name="Smoke Tests" preserve-order="true">
+        <classes>
+            <class name="com.qafox.ecommerce.tests.HomePageTests">
+                <methods>
+                    <include name="testHomePageLoads"/>
+                    <include name="testHeaderElements"/>
+                    <include name="testProductGridDisplay"/>
+                </methods>
+            </class>
+            <class name="com.qafox.ecommerce.tests.LoginPageTests">
+                <methods>
+                    <include name="testLoginPageLoads"/>
+                    <include name="testDemoAccountLogin"/>
+                </methods>
+            </class>
+            <class name="com.qafox.ecommerce.tests.IntegrationTests">
+                <methods>
+                    <include name="testBackendConnectivity"/>
+                    <include name="testEndToEndUserFlow"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <!-- Regression Tests (Full test suite) -->
+    <test name="Regression Tests" preserve-order="true">
+        <classes>
+            <class name="com.qafox.ecommerce.tests.HomePageTests"/>
+            <class name="com.qafox.ecommerce.tests.RegisterPageTests"/>
+            <class name="com.qafox.ecommerce.tests.LoginPageTests"/>
+            <class name="com.qafox.ecommerce.tests.IntegrationTests"/>
+        </classes>
+    </test>
+
+</suite>
